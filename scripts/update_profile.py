@@ -8,7 +8,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from profile_data import collect, validate
-from render import dynamic_assets
+from render_native import dynamic_assets, replace_data
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,6 +59,7 @@ def main():
                 raise ValueError('End must be a completed UTC day')
         data=validate(json.loads(args.snapshot.read_text(encoding='utf-8'))) if args.snapshot else collect(args.public_bootstrap,args.end)
         files=dynamic_assets(data)
+        files['README.md']=replace_data((ROOT/'README.md').read_text(encoding='utf-8'),data)
         files['data/public-snapshot.json']=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
         changed=publish(files)
         print(f'Validated {len(data["days"])} days / {data["start"]} to {data["end"]}; {changed} files changed.')

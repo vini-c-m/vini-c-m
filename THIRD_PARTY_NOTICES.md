@@ -4,7 +4,9 @@ O lettering principal é derivado de **Libre Bodoni Italic, peso 700**, sob **SI
 
 Origem: [google/fonts — ofl/librebodoni](https://github.com/google/fonts/tree/main/ofl/librebodoni). O projeto original [googlefonts/Libre-Bodoni](https://github.com/googlefonts/Libre-Bodoni) está arquivado; isso não revoga sua licença. A licença acompanha a distribuição local.
 
-As demais formas vetoriais e ícones são de interpretação autoral. Não foram copiados ícones de Simple Icons, Skill Icons ou templates das galerias. Os nomes das tecnologias identificam ferramentas utilizadas e não implicam vínculo com suas marcas.
+Os ícones da versão nativa refinada usam geometria reconhecível do **Devicon**, sob licença **MIT**, no commit `32fe1d3b3f36ad11f90ab94f7db59738139c2bf6`. Os 15 SVGs de origem, a licença integral e um manifesto com URLs e hashes estão em `design/vendors/devicon/`. Os contêineres Purple & Gold e a recoloração foram feitos localmente; as formas dos logotipos foram preservadas. SQL e REST são conceitos e usam símbolos descritivos próprios, sem atribuir a eles um logotipo oficial inexistente. Os antigos ícones autorais permanecem apenas nos componentes arquivados.
+
+Referências consultadas: [Devicon](https://github.com/devicons/devicon), [Skill Icons](https://github.com/tandpfun/skill-icons) e [Simple Icons](https://github.com/simple-icons/simple-icons). Não há dependência dos seus serviços para renderizar ou atualizar o perfil. Marcas e logotipos pertencem aos respectivos titulares; a licença do conjunto não implica endosso nem revoga políticas de marca.
 
 A composição usa cores e referências tipográficas conceituais aos Lakers, sem incorporar seu logotipo ou emblemas. A pesquisa de semelhança não é uma alegação de usar a fonte proprietária oficial da equipe.
 

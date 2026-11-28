@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/cards/ assets/animations/ data/public-snapshot.json
+          git add -- assets/native/stats-* assets/native/equalizer* data/public-snapshot.json README.md
           if git diff --cached --quiet; then
             echo "No generated changes."
             exit 0
