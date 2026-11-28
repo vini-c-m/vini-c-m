@@ -1,0 +1,4 @@
+# Optional local design / visual QA only. Daily updates use the standard library.
+fonttools==4.69.1
+Pillow==13.0.0
+playwright==1.65.2

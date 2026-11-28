@@ -1,0 +1,73 @@
+# Inventário da entrega refinada
+
+Arquivos da implementação existente após a segunda rodada de refinamento. A primeira entrega foi preservada no pacote original. Nenhum arquivo de outro repositório foi modificado. Ambientes virtuais, downloads auxiliares e pesquisa bruta não fazem parte do pacote. Consulte AUDIT.md para o escopo das alterações desta rodada.
+
+- `.github/workflows/update-profile.yml`
+- `.gitignore`
+- `assets/animations/contribution-equalizer-mobile.svg`
+- `assets/animations/contribution-equalizer.svg`
+- `assets/banner-mobile.svg`
+- `assets/banner.svg`
+- `assets/cards/career-stats-mobile.svg`
+- `assets/cards/career-stats.svg`
+- `assets/cards/languages-mobile.svg`
+- `assets/cards/languages.svg`
+- `assets/cards/streak-mobile.svg`
+- `assets/cards/streak.svg`
+- `assets/contacts/email.svg`
+- `assets/contacts/github.svg`
+- `assets/contacts/linkedin.svg`
+- `assets/contacts/portfolio.svg`
+- `assets/footer-mobile.svg`
+- `assets/footer.svg`
+- `assets/icons/css.svg`
+- `assets/icons/docker.svg`
+- `assets/icons/electron.svg`
+- `assets/icons/fastapi.svg`
+- `assets/icons/git.svg`
+- `assets/icons/github.svg`
+- `assets/icons/html.svg`
+- `assets/icons/java.svg`
+- `assets/icons/javascript.svg`
+- `assets/icons/postgresql.svg`
+- `assets/icons/python.svg`
+- `assets/icons/react.svg`
+- `assets/icons/rest-apis.svg`
+- `assets/icons/spring-boot.svg`
+- `assets/icons/sql.svg`
+- `assets/icons/sqlite.svg`
+- `assets/icons/typescript.svg`
+- `assets/projects/aureon-finance-mobile.svg`
+- `assets/projects/aureon-finance.svg`
+- `assets/projects/automatizador-diarias-mobile.svg`
+- `assets/projects/automatizador-diarias.svg`
+- `assets/projects/calculadora-fullstack-mobile.svg`
+- `assets/projects/calculadora-fullstack.svg`
+- `assets/projects/hemochain-mobile.svg`
+- `assets/projects/hemochain.svg`
+- `assets/projects/project-grid-mobile.svg`
+- `assets/projects/project-grid.svg`
+- `assets/stack-mobile.svg`
+- `assets/stack.svg`
+- `data/public-snapshot.json`
+- `design/fonts/LibreBodoni-Italic[wght].ttf`
+- `design/fonts/OFL.txt`
+- `docs/AUDIT.md`
+- `docs/DIAGNOSIS.md`
+- `docs/MAINTENANCE.md`
+- `docs/RESEARCH.md`
+- `profile.json`
+- `README.md`
+- `requirements-design.txt`
+- `scripts/build_design.py`
+- `scripts/profile_data.py`
+- `scripts/render.py`
+- `scripts/update_profile.py`
+- `tests/test_profile.py`
+- `THIRD_PARTY_NOTICES.md`
+- `tools/audit.py`
+- `tools/bundle.py`
+- `tools/preview.py`
+- `tools/research.py`
+
+As prévias PNG, GIF e HTML estão em `preview/`, incluídas somente no pacote de avaliação e ignoradas pelo Git. `docs/FILES.md` é este inventário.

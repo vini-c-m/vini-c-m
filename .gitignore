@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+review/
+calendar-*.html
+preview/
+.env
+*.tmp
