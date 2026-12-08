@@ -72,7 +72,7 @@ Backend: Java, Spring Boot, Python e FastAPI. Frontend: JavaScript, TypeScript, 
 </p>
 
 <!-- NATIVE-DATA:START -->
-<p align="center"><strong>126 contribuições</strong> · 2025-12-07 a 2026-12-06 · UTC</p>
+<p align="center"><strong>126 contribuições</strong> · 2025-12-08 a 2026-12-07 · UTC</p>
 
 <details>
 <summary>Dados, sequências e metodologia</summary>
@@ -81,9 +81,9 @@ Backend: Java, Spring Boot, Python e FastAPI. Frontend: JavaScript, TypeScript, 
 | --- | ---: | --- |
 | Commits indexados | 92 | Busca pública por autor/data de committer no período; sem este perfil |
 | PRs criados | 4 | Públicos, no período; sem este perfil |
-| Repositórios | 3 | Públicos próprios, sem este perfil; consulta 2026-12-07 |
-| Estrelas recebidas | 0 | Repositórios próprios públicos, sem forks/perfil; consulta 2026-12-07 |
-| Sequência atual | 0 dia(s) | Termina em 2026-12-06; limitada ao recorte |
+| Repositórios | 3 | Públicos próprios, sem este perfil; consulta 2026-12-08 |
+| Estrelas recebidas | 0 | Repositórios próprios públicos, sem forks/perfil; consulta 2026-12-08 |
+| Sequência atual | 0 dia(s) | Termina em 2026-12-07; limitada ao recorte |
 | Maior sequência | 5 dia(s) | Somente nos 365 dias analisados |
 
 **Escala do equalizador:** 53 semanas; pico de 29 contribuições por semana.
