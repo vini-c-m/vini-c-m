@@ -1,16 +1,12 @@
 {
   "schema": 1,
   "login": "vini-c-m",
-  "start": "2025-12-21",
-  "end": "2026-12-20",
-  "as_of": "2026-12-21",
+  "start": "2025-12-22",
+  "end": "2026-12-21",
+  "as_of": "2026-12-22",
   "source": "github-graphql",
   "scope": "GitHub contribution calendar visible to the source; private metadata is never requested. Public search metrics exclude the profile repository.",
   "days": [
-    {
-      "date": "2025-12-21",
-      "count": 0
-    },
     {
       "date": "2025-12-22",
       "count": 0
@@ -1466,19 +1462,24 @@
     {
       "date": "2026-12-20",
       "count": 0
+    },
+    {
+      "date": "2026-12-21",
+      "count": 0
     }
   ],
   "commits": 92,
   "pull_requests": 4,
-  "public_repositories": 3,
+  "public_repositories": 5,
   "stars": 0,
   "languages": {
+    "TypeScript": 14322921,
     "Python": 2615106,
-    "TypeScript": 1933334,
-    "JavaScript": 93974,
-    "Java": 66135,
-    "CSS": 59203,
-    "HTML": 11406,
-    "NSIS": 621
+    "SCSS": 1052707,
+    "JavaScript": 760389,
+    "CSS": 436026,
+    "Java": 70542,
+    "HTML": 15156,
+    "NSIS": 6393
   }
 }
