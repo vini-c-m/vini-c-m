@@ -102,6 +102,24 @@ METRIC_GLYPHS=[
 def card_frame(c):
     return f'<rect x=".5" y=".5" width="339" height="141" rx="11" fill="none" stroke="{c["rule"]}" stroke-opacity=".65" stroke-width="1"/>'
 
+def tilt_card(body, delay=0):
+    # Each image keeps its full viewport for the surrounding README link.
+    # Hinge at the top so the bottom edge rises inside the viewport.
+    return f'''<defs><g id="card-art">{body}</g></defs><style>
+@keyframes tilt {{
+  0%,27.5%,100% {{ transform:perspective(520px) rotateX(0deg); }}
+  13.75% {{ transform:perspective(520px) rotateX(-15deg); }}
+}}
+.tilt {{ width:100%; height:100%; transform-origin:50% 0%; animation:tilt 2s {delay:g}s ease-in-out infinite; }}
+.tilt svg {{ display:block; }}
+@media (prefers-reduced-motion:reduce) {{ .tilt {{ animation:none; }} }}
+</style><switch>
+<foreignObject width="340" height="142" requiredExtensions="http://www.w3.org/1999/xhtml">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="tilt"><svg xmlns="http://www.w3.org/2000/svg" width="340" height="142"><use href="#card-art"/></svg></div>
+</foreignObject>
+<use href="#card-art"/>
+</switch>'''
+
 def career(data,theme):
     c=THEMES[theme]
     body=card_frame(c)+text(14,27,'CAREER STATS',14,c['accent'],700)
@@ -112,7 +130,7 @@ def career(data,theme):
         body+=text(x+16,62,label,11,c['text'])
         body+=text(x,96,value,29,c['accent'],700)
     body+=text(14,125,'365d: commits/PRs · * sem perfil; estrelas sem forks',11,c['muted'])
-    return wrap_svg(340,142,'Career Stats — métricas públicas',body,'Commits e PRs no período de 365 dias; repositórios e estrelas no momento da coleta. Não são totais vitalícios de commits. Valores detalhados em texto no README.')
+    return wrap_svg(340,142,'Career Stats — métricas públicas',tilt_card(body),'Commits e PRs no período de 365 dias; repositórios e estrelas no momento da coleta. Não são totais vitalícios de commits. Valores detalhados em texto no README.')
 
 def languages(data,theme):
     c=THEMES[theme]
@@ -132,7 +150,7 @@ def languages(data,theme):
         body+=f'<circle cx="{x+3}" cy="{y-4}" r="3" fill="{color}"/>'
         body+=text(x+11,y,label,11,c['text'],600)
         body+=text(x+11,y+14,f'{100*value/total:.2f}%' if total else '0%',11,c['muted'])
-    return wrap_svg(340,142,'Most Used Languages — bytes públicos',body,'Proporção de bytes públicos; não representa proficiência. Percentuais e escopo disponíveis em texto no README.')
+    return wrap_svg(340,142,'Most Used Languages — bytes públicos',tilt_card(body,delay=.55),'Proporção de bytes públicos; não representa proficiência. Percentuais e escopo disponíveis em texto no README.')
 
 def equalizer(data,theme,mobile=False):
     c=THEMES[theme]
