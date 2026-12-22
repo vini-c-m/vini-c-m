@@ -8,36 +8,46 @@
 
 <p align="center"><strong>Full Stack Developer in Training · Recife, BR</strong><br>Estudante de Análise e Desenvolvimento de Sistemas.<br>Construindo soluções full stack para problemas reais.</p>
 
-<p align="center"><img src="assets/native/separator.svg" width="680" height="6" alt=""><br>
-<picture>
+<p align="center">
+  <a href="#stack">Stack</a> ·
+  <a href="#atividade">Atividade</a> ·
+  <a href="https://github.com/vini-c-m?tab=repositories">Repositórios</a>
+</p>
+
+<p align="center"><img src="assets/native/separator.svg" width="680" height="6" alt=""></p>
+
+<p align="center">
+<a href="#dados-e-metodologia" title="Consultar os dados de Career Stats"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/native/stats-career-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/native/stats-career-light.svg">
   <img src="assets/native/stats-career-light.svg" width="340" alt="Career Stats — valores e escopos em texto no expansor de dados">
-</picture>
- <picture>
+</picture></a>
+<a href="#dados-e-metodologia" title="Consultar os dados de Most Used Languages"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/native/stats-languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/native/stats-languages-light.svg">
   <img src="assets/native/stats-languages-light.svg" width="340" alt="Most Used Languages — proporção de bytes públicos, não proficiência">
-</picture>
+</picture></a>
 </p>
 
-<h3 align="center">The Starting Lineup</h3>
+<p align="center"><a name="stack"></a><a href="#dados-e-metodologia">Ver dados e metodologia</a></p>
+
+<h2 align="center">The Starting Lineup</h2>
 
 <p align="center">
-<a href="https://dev.java/" title="Java"><img src="assets/native/icons/java.svg" width="48" height="48" alt="Java" title="Java"></a> 
-<a href="https://spring.io/projects/spring-boot" title="Spring Boot"><img src="assets/native/icons/spring-boot.svg" width="48" height="48" alt="Spring Boot" title="Spring Boot"></a> 
-<a href="https://www.python.org/" title="Python"><img src="assets/native/icons/python.svg" width="48" height="48" alt="Python" title="Python"></a> 
-<a href="https://fastapi.tiangolo.com/" title="FastAPI"><img src="assets/native/icons/fastapi.svg" width="48" height="48" alt="FastAPI" title="FastAPI"></a> 
-<a href="https://www.typescriptlang.org/" title="TypeScript"><img src="assets/native/icons/typescript.svg" width="48" height="48" alt="TypeScript" title="TypeScript"></a> 
-<a href="https://react.dev/" title="React"><img src="assets/native/icons/react.svg" width="48" height="48" alt="React" title="React"></a> 
-<a href="https://www.postgresql.org/" title="PostgreSQL"><img src="assets/native/icons/postgresql.svg" width="48" height="48" alt="PostgreSQL" title="PostgreSQL"></a> 
-<a href="https://www.docker.com/" title="Docker"><img src="assets/native/icons/docker.svg" width="48" height="48" alt="Docker" title="Docker"></a>
+<a href="https://dev.java/" title="Java"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/java-breathe-mobile.svg"><img src="assets/native/icons/java-breathe.svg" height="48" alt="Java" title="Java"></picture></a>
+<a href="https://spring.io/projects/spring-boot" title="Spring Boot"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/spring-boot-breathe-mobile.svg"><img src="assets/native/icons/spring-boot-breathe.svg" height="48" alt="Spring Boot" title="Spring Boot"></picture></a>
+<a href="https://www.python.org/" title="Python"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/python-breathe-mobile.svg"><img src="assets/native/icons/python-breathe.svg" height="48" alt="Python" title="Python"></picture></a>
+<a href="https://fastapi.tiangolo.com/" title="FastAPI"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/fastapi-breathe-mobile.svg"><img src="assets/native/icons/fastapi-breathe.svg" height="48" alt="FastAPI" title="FastAPI"></picture></a>
+<a href="https://www.typescriptlang.org/" title="TypeScript"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/typescript-breathe-mobile.svg"><img src="assets/native/icons/typescript-breathe.svg" height="48" alt="TypeScript" title="TypeScript"></picture></a>
+<a href="https://react.dev/" title="React"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/react-breathe-mobile.svg"><img src="assets/native/icons/react-breathe.svg" height="48" alt="React" title="React"></picture></a>
+<a href="https://www.postgresql.org/" title="PostgreSQL"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/postgresql-breathe-mobile.svg"><img src="assets/native/icons/postgresql-breathe.svg" height="48" alt="PostgreSQL" title="PostgreSQL"></picture></a>
+<a href="https://www.docker.com/" title="Docker"><picture><source media="(max-width: 600px)" srcset="assets/native/icons/docker-breathe-mobile.svg"><img src="assets/native/icons/docker-breathe.svg" height="48" alt="Docker" title="Docker"></picture></a>
 </p>
 
 <p align="center">Java · Spring Boot · Python · FastAPI · TypeScript · React · PostgreSQL · Docker</p>
 
 <details>
-<summary>Stack completa e outras experiências</summary>
+<summary><strong>Stack completa e outras experiências</strong></summary>
 
 <p align="center">
 <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript"><img src="assets/native/icons/javascript.svg" width="48" height="48" alt="JavaScript" title="JavaScript"></a> 
@@ -57,9 +67,12 @@ Backend: Java, Spring Boot, Python e FastAPI. Frontend: JavaScript, TypeScript, 
 
 </details>
 
-<p align="center"><a href="https://github.com/vini-c-m"><img src="assets/native/contact-github.svg" height="30" alt="GitHub"></a><br><img src="assets/native/separator.svg" width="680" height="6" alt=""></p>
+<p align="center">
+  <a name="atividade"></a>
+  <a href="https://github.com/vini-c-m" title="Abrir perfil no GitHub"><img src="assets/native/contact-github.svg" width="112" height="30" alt="GitHub"></a>
+</p>
 
-<h3 align="center">The Grind Never Stops</h3>
+<h2 align="center">The Grind Never Stops</h2>
 
 <p align="center">
 <picture>
@@ -69,6 +82,7 @@ Backend: Java, Spring Boot, Python e FastAPI. Frontend: JavaScript, TypeScript, 
   <source media="(prefers-color-scheme: light)" srcset="assets/native/equalizer-light.svg">
   <img src="assets/native/equalizer-light.svg" width="900" alt="Equalizador: semanas reais, escala linear e semanas zeradas sem preenchimento. Dados acessíveis abaixo.">
 </picture>
+<a name="dados-e-metodologia"></a>
 </p>
 
 <!-- NATIVE-DATA:START -->

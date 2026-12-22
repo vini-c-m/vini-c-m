@@ -46,7 +46,7 @@ def wordmark(theme):
         body+=ET.tostring(path,encoding='unicode').replace('ns0:','').replace(':ns0','')
     return wrap_svg(900,166,'VINÍCIUS MENDES',f'<svg x="0" y="0" width="900" height="166" viewBox="30 45 900 166">{body}</svg>','Lettering aprovado preservado. Fundo transparente; contorno de contraste adicional apenas no tema claro.')
 
-def individual_icon(name):
+def icon_body(name):
     color=GOLD if name in ('Java','Python','PostgreSQL','Docker','GitHub') else '#D0ABF2'
     body='<rect x=".5" y=".5" width="55" height="55" rx="12" fill="#190C29" stroke="#7540A4" stroke-opacity=".7"/>'
     source=ROOT/'design/vendors/devicon'/ (name.lower().replace(' ','-')+'.svg')
@@ -66,7 +66,28 @@ def individual_icon(name):
     elif name=='REST APIs':
         body+=text(28,30,'{ }',22,color,700,'text-anchor="middle"')+text(28,43,'REST',8,GOLD,700,'text-anchor="middle"')
     else:raise ValueError(f'Missing verified logo: {name}')
-    return wrap_svg(56,56,name,body,'Logotipo reconhecível em contêiner individual Purple & Gold; SQL e REST usam símbolos descritivos.')
+    return body
+
+def individual_icon(name):
+    return wrap_svg(56,56,name,icon_body(name),'Logotipo reconhecível em contêiner individual Purple & Gold; SQL e REST usam símbolos descritivos.')
+
+def breathing_icon(name, mobile=False):
+    index=PRIMARY.index(name)
+    # Fixed image slots reserve the entire travel, so only the artwork moves.
+    travel=6 if mobile else 12
+    position=index/(len(PRIMARY)-1)
+    shift=round(travel*(2*position-1),2)
+    x=(travel-shift)/2
+    style=f'''<style>
+@keyframes breathe {{
+  0%,90%,100% {{ transform:translateX(0); }}
+  40%,50% {{ transform:translateX({shift:g}px); }}
+}}
+.tile {{ animation:breathe 3s ease-in-out infinite; }}
+@media (prefers-reduced-motion:reduce) {{ .tile {{ animation:none; }} }}
+</style>'''
+    tile=f'<g class="tile"><svg x="{x:g}" width="48" height="48" viewBox="0 0 56 56">{icon_body(name)}</svg></g>'
+    return wrap_svg(48+travel,48,name,style+tile)
 
 def separator():
     return wrap_svg(720,6,'Separador decorativo','<defs><linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" x2="720"><stop stop-color="#552583" stop-opacity="0"/><stop offset=".2" stop-color="#7540A4"/><stop offset=".66" stop-color="#FDB927"/><stop offset="1" stop-color="#FDB927" stop-opacity="0"/></linearGradient></defs><path d="M0 3H720" stroke="url(#line)" stroke-width="1"/>')
@@ -123,14 +144,25 @@ def equalizer(data,theme,mobile=False):
     unit=H/20
     step=(w-left-right)/len(weeks)
     bw=step*.64
-    body='''<defs><filter id="gold-glow" x="-80%" y="-150%" width="260%" height="400%"><feGaussianBlur stdDeviation=".65"/></filter></defs><style>@keyframes energize{0%,100%{opacity:.76}50%{opacity:1}}.led{animation:energize 3.6s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.led{animation:none!important;opacity:1}}</style>'''
+    body='''<defs><filter id="gold-glow" x="-80%" y="-150%" width="260%" height="400%"><feGaussianBlur stdDeviation=".65"/></filter></defs>
+<style>
+/* 8.667% of three seconds is the 260 ms pulse at each column. */
+@keyframes wave { 0%,8.666667%,100% { filter:brightness(1); } 4.333333% { filter:brightness(1.5); } }
+@keyframes gold-pulse { 0%,8.666667%,100% { opacity:.45; } 4.333333% { opacity:.76; } }
+.wave { animation:wave 3s ease-in-out infinite; }
+.gold-pulse { animation:gold-pulse 3s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce) { .wave,.gold-pulse { animation:none; } }
+</style>'''
     body+=f'<path d="M{left} {base}H{w-right}" fill="none" stroke="{c["muted"]}" stroke-opacity=".35"/>'
     months={}
     for i,g in enumerate(weeks):
         height=H*g['count']/peak if peak else 0
         segments=math.ceil(height/unit) if height else 0
         x=left+i*step+(step-bw)/2
-        body+=f'<g data-week="{g["week"]}" data-count="{g["count"]}" data-height="{height:.6f}">'
+        # Start 600 ms after the icons. Column offsets and pulse span total 2 s.
+        delay=.6+1.74*i/max(1,len(weeks)-1)
+        motion=f' class="wave" style="animation-delay:{delay:.4f}s"' if segments else ''
+        body+=f'<g data-week="{g["week"]}" data-count="{g["count"]}" data-height="{height:.6f}"{motion}>'
         for j in range(segments):
             offset=j*unit
             sh=min(unit*.72,height-offset)
@@ -140,18 +172,21 @@ def equalizer(data,theme,mobile=False):
             if theme=='dark':color='#9253C1' if j<5 else '#AF6EE5' if j<10 else '#D0ABF2' if j<16 else '#FFCC4D'
             edge=' stroke="#7540A4" stroke-width=".18"' if theme=='light' else ''
             # Decorative glow stays outside the data groups; only real bars emit it.
-            body+=f'<rect x="{x:.4f}" y="{y:.4f}" width="{bw:.4f}" height="{sh:.4f}" rx=".4" fill="{color}"{edge} class="led" style="animation-delay:{-(i*.038+j*.04):.3f}s"/>'
+            body+=f'<rect x="{x:.4f}" y="{y:.4f}" width="{bw:.4f}" height="{sh:.4f}" rx=".4" fill="{color}"{edge}/>'
         if not segments:
             body+=f'<path d="M{x:.3f} {base+3}h{bw:.3f}" stroke="{c["muted"]}" stroke-opacity=".3"/>'
         body+='</g>'
         if segments>16:
             # Duplicate only the actual gold area as an aria-hidden halo. The
             # data-bearing group's geometry is unchanged and remains testable.
+            pulse=f' class="gold-pulse" style="animation-delay:{delay:.4f}s"' if g['count']==peak else ''
+            body+=f'<g aria-hidden="true" opacity=".45"{pulse}>'
             for j in range(16,segments):
                 offset=j*unit
                 sh=min(unit*.72,height-offset);y=base-offset-sh
                 if j==segments-1:y,sh=base-height,height-offset
-                body+=f'<rect aria-hidden="true" x="{x:.4f}" y="{y:.4f}" width="{bw:.4f}" height="{sh:.4f}" rx=".4" fill="{GOLD}" opacity=".45" filter="url(#gold-glow)"/>'
+                body+=f'<rect x="{x:.4f}" y="{y:.4f}" width="{bw:.4f}" height="{sh:.4f}" rx=".4" fill="{GOLD}" filter="url(#gold-glow)"/>'
+            body+='</g>'
         d=date.fromisoformat(g['end'])
         months.setdefault((d.year,d.month),[]).append(i)
     previous=None
@@ -191,17 +226,25 @@ def replace_data(readme,data):
 PRIMARY=['Java','Spring Boot','Python','FastAPI','TypeScript','React','PostgreSQL','Docker']
 URLS={'Java':'https://dev.java/','Spring Boot':'https://spring.io/projects/spring-boot','Python':'https://www.python.org/','FastAPI':'https://fastapi.tiangolo.com/','JavaScript':'https://developer.mozilla.org/en-US/docs/Web/JavaScript','TypeScript':'https://www.typescriptlang.org/','React':'https://react.dev/','HTML':'https://developer.mozilla.org/en-US/docs/Web/HTML','CSS':'https://developer.mozilla.org/en-US/docs/Web/CSS','PostgreSQL':'https://www.postgresql.org/','SQLite':'https://sqlite.org/','SQL':'https://www.postgresql.org/docs/current/sql.html','Electron':'https://www.electronjs.org/','Docker':'https://www.docker.com/','Git':'https://git-scm.com/','GitHub':'https://github.com/','REST APIs':'https://developer.mozilla.org/en-US/docs/Glossary/REST'}
 
-def linked_icon(name):
+def linked_icon(name, animate=False):
     slug=name.lower().replace(' ','-')
     label=escape(name,quote=True)
-    art=f'<img src="assets/native/icons/{slug}.svg" width="48" height="48" alt="{label}" title="{label}">'
+    directory='assets/native/icons'
+    if animate:
+        art=(f'<picture><source media="(max-width: 600px)" srcset="{directory}/{slug}-breathe-mobile.svg">'
+             f'<img src="{directory}/{slug}-breathe.svg" height="48" alt="{label}" title="{label}"></picture>')
+    else:
+        art=f'<img src="{directory}/{slug}.svg" width="48" height="48" alt="{label}" title="{label}">'
     return f'<a href="{URLS[name]}" title="{label}">{art}</a>'
+
+def primary_icon_row():
+    return '\n'.join(linked_icon(name,animate=True) for name in PRIMARY)
 
 def build_readme(data):
     out='<p align="center">\n'+picture('assets/native/wordmark','Vinícius Mendes — lettering aprovado',560)+'\n</p>\n\n'
     out+='<p align="center"><strong>Full Stack Developer in Training · Recife, BR</strong><br>Estudante de Análise e Desenvolvimento de Sistemas.<br>Construindo soluções full stack para problemas reais.</p>\n\n'
     out+='<p align="center"><img src="assets/native/separator.svg" width="680" height="6" alt=""><br>\n'+picture('assets/native/stats-career','Career Stats — valores e escopos em texto no expansor de dados',340)+'\n '+picture('assets/native/stats-languages','Most Used Languages — proporção de bytes públicos, não proficiência',340)+'\n</p>\n\n'
-    out+='<h3 align="center">The Starting Lineup</h3>\n\n<p align="center">\n'+' \n'.join(linked_icon(n) for n in PRIMARY)+'\n</p>\n\n'
+    out+='<h3 align="center">The Starting Lineup</h3>\n\n<p align="center">\n'+primary_icon_row()+'\n</p>\n\n'
     out+='<p align="center">'+' · '.join(PRIMARY)+'</p>\n\n'
     out+='<details>\n<summary>Stack completa e outras experiências</summary>\n\n<p align="center">\n'+' \n'.join(linked_icon(n) for n in URLS if n not in PRIMARY)+'\n</p>\n\n'
     out+='Backend: Java, Spring Boot, Python e FastAPI. Frontend: JavaScript, TypeScript, React, HTML e CSS. Dados: PostgreSQL, SQLite e SQL. Ferramentas: Docker, Electron, Git, GitHub e APIs REST.\n\n**Aureon Finance:** gestão financeira pessoal, processamento de documentos, classificação de transações e acompanhamento patrimonial. Descrição autorizada, sem link privado.\n\n</details>\n\n'
@@ -233,6 +276,9 @@ def static_assets():
     for name in URLS:
         slug=name.lower().replace(' ','-')
         files[f'assets/native/icons/{slug}.svg']=individual_icon(name)
+        if name in PRIMARY:
+            files[f'assets/native/icons/{slug}-breathe.svg']=breathing_icon(name)
+            files[f'assets/native/icons/{slug}-breathe-mobile.svg']=breathing_icon(name,mobile=True)
     config=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
     for kind,url in config['contacts'].items():
         if not url:continue
