@@ -86,23 +86,23 @@ Backend: Java, Spring Boot, Python e FastAPI. Frontend: JavaScript, TypeScript, 
 </p>
 
 <!-- NATIVE-DATA:START -->
-<p align="center"><strong>135 contribuições</strong> · 2025-12-23 a 2026-12-22 · UTC</p>
+<p align="center"><strong>139 contribuições</strong> · 2025-12-24 a 2026-12-23 · UTC</p>
 
 <details>
 <summary>Dados, sequências e metodologia</summary>
 
 | Métrica | Valor | Escopo |
 | --- | ---: | --- |
-| Commits indexados | 96 | Busca pública por autor/data de committer no período; sem este perfil |
+| Commits indexados | 100 | Busca pública por autor/data de committer no período; sem este perfil |
 | PRs criados | 4 | Públicos, no período; sem este perfil |
-| Repositórios | 5 | Públicos próprios, sem este perfil; consulta 2026-12-23 |
-| Estrelas recebidas | 0 | Repositórios próprios públicos, sem forks/perfil; consulta 2026-12-23 |
-| Sequência atual | 1 dia(s) | Termina em 2026-12-22; limitada ao recorte |
+| Repositórios | 6 | Públicos próprios, sem este perfil; consulta 2026-12-24 |
+| Estrelas recebidas | 0 | Repositórios próprios públicos, sem forks/perfil; consulta 2026-12-24 |
+| Sequência atual | 2 dia(s) | Termina em 2026-12-23; limitada ao recorte |
 | Maior sequência | 5 dia(s) | Somente nos 365 dias analisados |
 
 **Escala do equalizador:** 53 semanas; pico de 29 contribuições por semana.
 
-**Linguagens por bytes públicos:** TypeScript 74.29%, Python 13.56%, SCSS 5.46%, JavaScript 3.94%, CSS 2.26%, Java 0.37%, HTML 0.08%, NSIS 0.03%. Não representa proficiência.
+**Linguagens por bytes públicos:** TypeScript 74.12%, Python 13.57%, SCSS 5.55%, JavaScript 3.94%, CSS 2.26%, Java 0.44%, HTML 0.09%, NSIS 0.03%. Não representa proficiência.
 
 Calendário visível do GitHub; pode incluir totais privados anonimizados quando publicados pelo titular. Cada barra soma domingo a sábado dentro do recorte; bordas parciais não são extrapoladas. Altura linear = contagem semanal / pico × altura útil. Animação altera somente opacidade. A imagem não oferece tooltips por barra.
 
