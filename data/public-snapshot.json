@@ -1,16 +1,12 @@
 {
   "schema": 1,
   "login": "vini-c-m",
-  "start": "2025-12-25",
-  "end": "2026-12-24",
-  "as_of": "2026-12-25",
+  "start": "2025-12-26",
+  "end": "2026-12-25",
+  "as_of": "2026-12-26",
   "source": "github-graphql",
   "scope": "GitHub contribution calendar visible to the source; private metadata is never requested. Public search metrics exclude the profile repository.",
   "days": [
-    {
-      "date": "2025-12-25",
-      "count": 0
-    },
     {
       "date": "2025-12-26",
       "count": 0
@@ -1466,6 +1462,10 @@
     {
       "date": "2026-12-24",
       "count": 1
+    },
+    {
+      "date": "2026-12-25",
+      "count": 0
     }
   ],
   "commits": 101,
